@@ -1,9 +1,10 @@
 import { useState, useMemo, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { useAppState } from "../context/AppState.jsx";
-import { useMenu, isSpecialTab } from "../hooks/useMenu.js";
+import { useMenu } from "../hooks/useMenu.js";
 import SearchRow from "../components/SearchRow.jsx";
-import CategoryTiles from "../components/CategoryTiles.jsx";
+import CategoryBar from "../components/CategoryBar.jsx";
+import { useI18n } from "../../i18n/index.jsx";
 import ItemCard from "../components/ItemCard.jsx";
 import ItemDetailSheet from "../components/ItemDetailSheet.jsx";
 import { MenuSkeleton } from "../components/ui/Skeleton.jsx";
@@ -17,8 +18,9 @@ import SubcategoryBar from "../components/SubcategoryBar.jsx";
  * subcategory filter ("All" by default; one at a time). */
 export default function MenuPage() {
   const { state } = useLocation();
+  const { t } = useI18n();
   const { api, cart, addToCart, filters } = useAppState();
-  const { grouped, loading, error, reload, categoryImage, categoryIcon, items, subcategoriesFor } = useMenu(api, { search: filters.search, diet: filters.diet });
+  const { grouped, loading, error, reload, items, subcategoriesFor } = useMenu(api, { search: filters.search, diet: filters.diet });
   const [openItem, setOpenItem] = useState(null);
   // The subcategory picked inside the open section (null = "All"); a new section starts at "All".
   const [chips, setChips] = useState({ section: null, sub: null });
@@ -71,21 +73,17 @@ export default function MenuPage() {
         diet={filters.diet} onDiet={filters.setDiet} autoFocus={Boolean(state?.focusSearch)}
       />
 
-      {names.length > 0 && (
-        <CategoryTiles
-          names={names} active={activeCat} onPick={filters.setCategory} imageFor={categoryImage} iconFor={categoryIcon} isSpecial={isSpecialTab}
-        />
-      )}
+      {names.length > 0 && <CategoryBar sections={grouped} total={(items || []).length} active={activeCat} onPick={(c) => { filters.setCategory(c); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
 
       {loading && !items && <MenuSkeleton />}
       {!loading && error && !items && <ErrorState message={error} onRetry={reload} />}
 
       {items && sections.length === 0 && (
         <EmptyState
-          icon="🔍"
-          title={filters.search ? `Nothing matches “${filters.search}”` : "No items found"}
-          sub="Try a different search or category"
-          action={filtering && <Button variant="ghost" onClick={filters.reset}>Clear filters</Button>}
+          icon="search"
+          title={filters.search ? t("menu.noMatch", { q: filters.search }) : t("menu.noItems")}
+          sub={t("menu.tryDifferent")}
+          action={filtering && <Button variant="ghost" onClick={filters.reset}>{t("menu.clear")}</Button>}
         />
       )}
 
@@ -93,7 +91,7 @@ export default function MenuPage() {
         <section aria-label={activeCat}>
           <div className="sec-h">
             <h3>{activeCat}</h3>
-            <span className="muted small nowrap">{sectionItems.length} item{sectionItems.length > 1 ? "s" : ""}</span>
+            <span className="muted small nowrap">{t(sectionItems.length > 1 ? "menu.items" : "menu.item", { n: sectionItems.length })}</span>
           </div>
           {subs.length > 1 && (
             <SubcategoryBar section={activeCat} total={sectionItems.length} options={subs} active={picked} onPick={pickSub} />
@@ -117,8 +115,8 @@ export default function MenuPage() {
           <div className="sec-h">
             <h3>{cat}</h3>
             {activeCat === "All" && sections.length > 1
-              ? <button type="button" className="link" onClick={() => openSection(cat)}>See all {list.length} <Icon name="chevron" /></button>
-              : <span className="muted small nowrap">{list.length} item{list.length > 1 ? "s" : ""}</span>}
+              ? <button type="button" className="link" onClick={() => openSection(cat)}>{t("menu.seeAll", { n: list.length })} <Icon name="chevron" /></button>
+              : <span className="muted small nowrap">{t(list.length > 1 ? "menu.items" : "menu.item", { n: list.length })}</span>}
           </div>
           <div className="grid">{list.map(card)}</div>
         </section>

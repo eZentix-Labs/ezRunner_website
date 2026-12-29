@@ -2,6 +2,8 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import Sheet from "../ordering/components/ui/Sheet.jsx";
 import Button from "../ordering/components/ui/Button.jsx";
+import Icon from "../ui/Icon.jsx";
+import { useI18n } from "../i18n/index.jsx";
 import { usePlatform, emptyAddress, addressProblem, addressLine, LABELS } from "../lib/platform.jsx";
 
 // Defined at module level so inputs keep focus while typing.
@@ -28,7 +30,7 @@ export function AddressForm({ initial, mode = "full", onSave, onCancel, submitLa
   return (
     <form onSubmit={submit} noValidate>
       <button type="button" className="btn btn-ghost" onClick={pin} disabled={locating} style={{ marginBottom: 6 }}>
-        {locating ? "Getting your location…" : Number.isFinite(a.lat) ? "📍 Location pinned — update" : "📍 Pin my current location"}
+        <Icon name="pin" style={{ width: 18, height: 18 }} />{locating ? "Getting your location…" : Number.isFinite(a.lat) ? "Location pinned — update" : "Pin my current location"}
       </button>
       {!Number.isFinite(a.lat) && <p className="muted small" style={{ margin: "0 0 8px" }}>The pin is how we (and the restaurant) check delivery distance and guide the rider.</p>}
       {mode === "full" && (<>
@@ -55,24 +57,25 @@ export function AddressForm({ initial, mode = "full", onSave, onCancel, submitLa
 
 export default function LocationPicker() {
   const p = usePlatform();
+  const { t } = useI18n();
   const [view, setView] = useState(p.addresses.length ? "list" : "choose"); // list | choose | quick | full
   const [editing, setEditing] = useState(null);
   const done = (id) => { p.select(id); p.closePicker(); };
   return (
     <Sheet onClose={p.closePicker} label="Delivery location">
-      <h3>Delivery location</h3>
+      <h3>{t("loc.set")}</h3>
       <p className="muted small" style={{ margin: "2px 0 12px" }}>We show restaurants that actually deliver to this address.</p>
       {view === "list" && (<>
         {p.addresses.map((a) => (
           <div key={a.id} className={`opt${p.selected?.id === a.id ? " is-on" : ""}`} role="button" tabIndex={0} onClick={() => done(a.id)} onKeyDown={(e) => e.key === "Enter" && done(a.id)} style={{ margin: "8px 0" }}>
-            <span className="ic">{a.label === "Home" ? "🏠" : a.label === "Work" ? "💼" : "📍"}</span>
+            <span className="ic"><Icon name={a.label === "Home" ? "home" : a.label === "Work" ? "store" : "pin"} /></span>
             <span style={{ minWidth: 0, flex: 1 }}><b>{a.label}{a.name ? ` · ${a.name}` : ""}</b><span className="muted small" style={{ display: "block" }}>{addressLine(a)}</span></span>
             <button type="button" className="link-btn small" onClick={(e) => { e.stopPropagation(); setEditing(a); setView("full"); }}>Edit</button>
           </div>))}
-        <Button variant="ghost" onClick={() => { setEditing(null); setView("choose"); }}>+ Add a new address</Button>
+        <Button variant="ghost" onClick={() => { setEditing(null); setView("choose"); }}><Icon name="plus" style={{ width: 18, height: 18 }} /> Add a new address</Button>
       </>)}
       {view === "choose" && (<>
-        <Button onClick={() => { setEditing(null); setView("quick"); }}>📍 Use my current location</Button>
+        <Button onClick={() => { setEditing(null); setView("quick"); }}><Icon name="pin" style={{ width: 18, height: 18 }} /> Use my current location</Button>
         <Button variant="ghost" style={{ marginTop: 8 }} onClick={() => { setEditing(null); setView("full"); }}>Enter an address manually</Button>
         {p.addresses.length > 0 && <button type="button" className="link-btn" style={{ display: "block", margin: "12px auto 0" }} onClick={() => setView("list")}>← Saved addresses</button>}
       </>)}

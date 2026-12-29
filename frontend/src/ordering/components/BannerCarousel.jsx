@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./ui/Icon.jsx";
 import { SIGNATURE_LABEL } from "../utils/menuDisplay.js";
+import { useI18n } from "../../i18n/index.jsx";
 
 /** CUS-02 — the large auto-scrolling Home hero (reference ".hero"). Every
  * slide comes from real data; nothing is hard-coded:
@@ -13,6 +14,7 @@ import { SIGNATURE_LABEL } from "../utils/menuDisplay.js";
 const MAX_PER_GROUP = 3;
 
 export default function BannerCarousel({ banners, specials = [], chefsPicks = [], fastItems = [], bestSellers = [], onBrowse, onAdd }) {
+  const { t } = useI18n();
   const active = (banners || []).filter((b) => b.active && b.imageUrl);
   const itemSlides = (list, pill, kind) => list.slice(0, MAX_PER_GROUP).map((it) => ({ kind, item: it, pill }));
   const slides = [
@@ -63,16 +65,16 @@ export default function BannerCarousel({ banners, specials = [], chefsPicks = []
           return (
             <div key={`s${i}`} className={`slide${s.kind ? ` k-${s.kind}` : ""}`} aria-hidden={hidden}>
               <div style={{ minWidth: 0 }}>
-                <span className="pill">{s.kind === "chef" ? "✨ " : ""}{item ? s.pill : "Hot & fresh"}</span>
-                <h2>{item ? item.name : <>Crave it?<br />We’ll cook it.</>}</h2>
+                <span className="pill">{item ? s.pill : t("rest.hotFresh")}</span>
+                <h2>{item ? item.name : t("rest.craveTitle")}</h2>
                 {item?.nameBn && <span className="bn" lang="bn">{item.nameBn}</span>}
-                <p>{item ? (item.description || item.category) : "Order from your phone. Straight to the kitchen — no waiting for the menu."}</p>
+                <p>{item ? (item.description || item.category) : t("rest.craveSub")}</p>
                 <button type="button" className="btn-cta" tabIndex={hidden ? -1 : 0} onClick={() => (item ? onAdd(item) : onBrowse())}>
-                  {item ? `Add · ₹${item.price}` : "Order Now"}<i><Icon name="arrow" /></i>
+                  {item ? `${t("item.add")} · ₹${item.price}` : t("menu.orderNow")}<i><Icon name="arrow" /></i>
                 </button>
               </div>
               <div className="img">
-                {item?.image ? <img src={item.image} alt="" /> : <span className="emo">🍽️</span>}
+                {item?.image ? <img src={item.image} alt="" /> : <Icon name="plate" className="ico emo-ico" />}
               </div>
             </div>
           );

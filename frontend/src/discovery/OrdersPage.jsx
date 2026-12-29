@@ -4,11 +4,14 @@ import { usePlatform } from "../lib/platform.jsx";
 import { restaurantApi } from "../lib/api.js";
 import { store } from "../lib/storage.js";
 import { guestTokens } from "../ordering/services/guestTokens.js";
+import { EmptyBox } from "../ui/States.jsx";
+import { useI18n } from "../i18n/index.jsx";
 import { STATUS_LABEL, formatOrderTime, ACTIVE_STATUSES } from "../ordering/utils/orderStatus.js";
 
 /** Orders from every restaurant on this device. Each is read through ITS OWN restaurant's API client + token. */
 export default function OrdersPage() {
   const p = usePlatform();
+  const { t } = useI18n();
   const [rows, setRows] = useState(null);
   useEffect(() => {
     let alive = true;
@@ -22,12 +25,12 @@ export default function OrdersPage() {
   }, [p.orders]);
   return (
     <main className="ezr-main">
-      <section className="ezr-sec"><h2>Your orders</h2>
-        {!rows ? <p className="ezr-note" role="status">Loading…</p> : rows.length === 0 ? <div className="ezr-empty"><div>🧾</div><h3>No orders yet</h3><p>Orders you place appear here.</p><Link className="ezr-linkbtn" to="/">Find food</Link></div> : (
+      <section className="ezr-sec"><div className="ezr-sec-h"><h2>{t("orders.title")}</h2></div>
+        {!rows ? <p className="ezr-note" role="status">{t("state.loading")}</p> : rows.length === 0 ? <EmptyBox icon="orders" title={t("state.noOrders")} sub={t("state.noOrdersSub")}><Link className="ezr-btn" to="/">{t("state.findFood")}</Link></EmptyBox> : (
           <div className="ezr-list">{rows.map((o) => (
             <Link key={`${o.slug}${o.id}`} to={`/r/${o.slug}/order/${o.id}`} className="ezr-row ezr-order">
               <span><b>{o.name}</b><small>{formatOrderTime(o.createdAt)} · ₹{o.total}</small></span>
-              <span className={`ezr-status${o.status && ACTIVE_STATUSES.includes(o.status) ? " live" : ""}`}>{o.status ? STATUS_LABEL[o.status] || o.status : "Unavailable"}</span></Link>))}</div>)}
+              <span className={`ezr-status${o.status && ACTIVE_STATUSES.includes(o.status) ? " live" : ""}`}>{o.status ? STATUS_LABEL[o.status] || o.status : t("orders.unavailable")}</span></Link>))}</div>)}
       </section>
     </main>
   );
