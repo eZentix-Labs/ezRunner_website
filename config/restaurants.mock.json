@@ -1,0 +1,91 @@
+{
+  "_comment": "MOCK restaurants for development/tests only. Loaded only when ENABLE_MOCK_RESTAURANTS=true. They run on the in-memory mock adapter — no real backend is contacted. Coordinates/addresses here are fixtures, not real places.",
+  "restaurants": [
+    {
+      "id": "demo-spice",
+      "slug": "demo-spice",
+      "name": "Demo Spice Route",
+      "description": "Mock restaurant (test fixture).",
+      "adapter": "mock",
+      "logo": null,
+      "cover": null,
+      "address": "Fixture address 1",
+      "city": "Fixture City",
+      "area": "Fixture Area A",
+      "coordinates": {
+        "lat": 22.5726,
+        "lng": 88.3639
+      },
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "cuisines": [
+        "North Indian",
+        "Biryani"
+      ],
+      "capabilities": {
+        "guestOrdering": true,
+        "onlinePayment": false,
+        "delivery": false,
+        "coupons": false
+      },
+      "auth": {
+        "type": "none"
+      },
+      "theme": {
+        "--brand": "#1F7A4D",
+        "--accent-primary": "#1F7A4D",
+        "--accent-primary-strong": "#14573A"
+      },
+      "mock": true,
+      "enabled": true,
+      "delivery": {
+        "pincodes": [
+          "700001",
+          "700016"
+        ]
+      }
+    },
+    {
+      "id": "demo-cafe",
+      "slug": "demo-cafe",
+      "name": "Demo Brew Cafe",
+      "description": "Mock restaurant (test fixture).",
+      "adapter": "mock",
+      "logo": null,
+      "cover": null,
+      "address": "Fixture address 2",
+      "city": "Fixture City",
+      "area": "Fixture Area B",
+      "coordinates": {
+        "lat": 22.5958,
+        "lng": 88.2636
+      },
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "cuisines": [
+        "Cafe",
+        "Desserts"
+      ],
+      "capabilities": {
+        "guestOrdering": true,
+        "onlinePayment": true,
+        "delivery": false,
+        "coupons": false
+      },
+      "auth": {
+        "type": "none"
+      },
+      "theme": {
+        "--brand": "#2B5FA8",
+        "--accent-primary": "#2B5FA8",
+        "--accent-primary-strong": "#1D4580"
+      },
+      "mock": true,
+      "enabled": true
+    }
+  ]
+}

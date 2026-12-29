@@ -1,0 +1,15 @@
+{
+  "name": "ezrunner",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ezRunner \u2014 multi-restaurant customer ordering platform",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "test:e2e:khoai": "node tests/khoai-sandbox.e2e.mjs && node tests/khoai-tracking.e2e.mjs"
+  }
+}

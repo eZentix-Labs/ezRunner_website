@@ -1,0 +1,42 @@
+{
+  "_comment": "PUBLIC restaurant registry. Nothing secret belongs here. Each restaurant's private backend URL is read from the environment variable named in `apiUrlEnv` (see .env.example). Fields set to null are unknown/not yet supplied — they are never invented; the live profile from the restaurant's own backend fills in what it exposes.",
+  "restaurants": [
+    {
+      "id": "hotel-khoai",
+      "slug": "hotel-khoai",
+      "name": "Hotel KHOAI",
+      "nameBn": "হোটেল খোয়াই",
+      "description": null,
+      "adapter": "zenos",
+      "apiUrlEnv": "RESTAURANT_HOTEL_KHOAI_API_URL",
+      "logo": "/restaurants/hotel-khoai/hk-mark-512.png",
+      "wordmark": "/restaurants/hotel-khoai/khoai-wordmark.png",
+      "cover": null,
+      "address": null,
+      "city": null,
+      "area": null,
+      "coordinates": null,
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "cuisines": [],
+      "capabilities": {
+        "guestOrdering": false,
+        "onlinePayment": true,
+        "coupons": false
+      },
+      "auth": {
+        "type": "firebase-phone",
+        "firebaseEnv": "RESTAURANT_HOTEL_KHOAI_FIREBASE_WEB_CONFIG"
+      },
+      "theme": {},
+      "enabled": true,
+      "delivery": {
+        "pincodes": [],
+        "timezone": null,
+        "feePerKm": 25
+      }
+    }
+  ]
+}
