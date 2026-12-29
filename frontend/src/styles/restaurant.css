@@ -1,0 +1,96 @@
+/* Restaurant page redesign (hero, top bar, sticky category bar, menu cards). Overrides ordering.css using the same tokens. */
+.app{--topbar-h:64px;--catbar-h:58px}
+@media (min-width:1280px){:root{--app-w:1120px}}
+
+/* ── Top bar ─────────────────────────────────────── */
+.topbar{height:var(--topbar-h);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter);gap:8px}
+.topbar .hello{display:flex;align-items:center;gap:10px;min-width:0}
+.tb-logo{width:32px;height:32px;border-radius:10px;object-fit:cover;flex:none}
+.tb-name{font-size:clamp(16px,4.4vw,19px);font-weight:800;letter-spacing:-.02em;color:var(--text-brand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-addr{display:none;max-width:260px;margin:0;height:38px;padding:0 12px;border:1px solid var(--line)!important;background:var(--surface);color:var(--text);font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-addr .ico{width:15px;height:15px;color:var(--brand)}
+@media (min-width:760px){.tb-addr{display:inline-flex}}
+.tb-lang .ezr-pill{height:var(--h-icon);box-shadow:var(--sh-1)}
+.tb-lang .ezr-lang-btn{padding:0 12px 0 10px}
+@media (max-width:759px){.tb-lang .ezr-lang-btn{width:var(--h-icon);padding:0;justify-content:center}.tb-lang .lbl{display:none}}
+@media (max-width:359px){.topbar .icon-btn[aria-label^="Fav"],.topbar .icon-btn[aria-label*="avourite"]{display:none}}
+.topbar .icon-btn{border-radius:14px}
+
+/* ── Restaurant hero ─────────────────────────────── */
+.rhero{margin:0 calc(var(--gutter) * -1) 6px;position:relative}
+.rhero-cover{position:relative;height:clamp(150px,30vw,250px);background:#EBD9C4 center/cover no-repeat;overflow:hidden}
+.rhero-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(32,28,25,.45),transparent 55%)}
+.rhero-cover.ph{display:grid;place-items:center;background:linear-gradient(115deg,var(--sun),#F9B233 55%,#EE7A22)}
+.rhero-cover.ph::after{display:none}
+.rhero-cover.ph img{width:92px;height:92px;border-radius:28%;box-shadow:var(--sh-pop);transform:rotate(-5deg)}
+.rhero-card{position:relative;margin:-46px var(--gutter) 0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:start}
+.rhero-logo{width:68px;height:68px;border-radius:20px;object-fit:cover;background:#fff;border:3px solid var(--surface);box-shadow:var(--sh-2);margin-top:-38px}
+.rhero-main{min-width:0}
+.rhero-main h1{margin:0;font-size:clamp(21px,5.6vw,30px);line-height:1.15;letter-spacing:-.03em;font-weight:800;color:var(--text-brand);overflow-wrap:anywhere}
+.rhero-cuis{margin:3px 0 0;color:var(--text-2);font-size:13.5px}
+.rhero-facts{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:10px 0 0;padding:0;font-size:13px;font-weight:700;color:var(--text-2)}
+.rhero-facts li{display:inline-flex;align-items:center;gap:6px}
+.rhero-facts .ico{width:15px;height:15px;color:var(--brand)}
+.rhero-facts i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.rhero-facts .closed i{background:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 22%,transparent)}
+.rhero-facts .open{color:var(--ok)}.rhero-facts .closed{color:var(--danger)}
+.rhero-side{grid-column:1 / -1;display:grid;gap:8px;margin-top:8px}
+.rhero-addr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--bg-2);cursor:pointer}
+.rhero-addr>.ico{width:20px;height:20px;color:var(--text-2)}
+.rhero-addr span{min-width:0;display:flex;flex-direction:column;gap:1px}
+.rhero-addr small{font-size:11.5px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhero-addr b{font-size:13px;line-height:1.3}
+.rhero-addr em{font-style:normal;font-weight:800;font-size:12.5px;color:var(--brand-600);white-space:nowrap}
+.rhero-addr.ok{background:var(--ok-tint);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}.rhero-addr.ok>.ico{color:var(--ok)}
+.rhero-addr.bad{background:var(--danger-tint);border-color:color-mix(in srgb,var(--danger) 30%,transparent)}.rhero-addr.bad>.ico{color:var(--danger)}
+.rhero-call{text-decoration:none;color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:var(--r-md);border:1px solid var(--border-strong);background:var(--surface);font-weight:800;font-size:13.5px}
+.rhero-call .ico{width:16px;height:16px;color:var(--brand)}
+@media (min-width:760px){
+  .rhero{margin:12px 0 10px}
+  .rhero-cover{border-radius:var(--r-xl)}
+  .rhero-card{margin:-56px 20px 0;grid-template-columns:auto minmax(0,1fr) minmax(260px,340px);padding:20px 22px;gap:18px;align-items:center}
+  .rhero-logo{width:84px;height:84px;margin-top:-52px}
+  .rhero-side{grid-column:auto;margin:0}
+}
+
+/* ── Sticky category bar ─────────────────────────── */
+.catbar{position:sticky;top:var(--topbar-h);z-index:16;margin:0 calc(var(--gutter) * -1) 10px;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.catbar-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px var(--gutter)}
+.catbar-row::-webkit-scrollbar{display:none}
+.catchip{flex:none;height:38px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.catchip .n{font-size:11.5px;opacity:.6;font-weight:700}
+.catchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.subbar{top:calc(var(--topbar-h) + var(--catbar-h))}
+
+/* ── Menu cards ──────────────────────────────────── */
+.pcard .ph .ph-ico{width:38px;height:38px;color:var(--rust);opacity:.5}
+.pcard .cust{display:inline-flex;align-items:center;gap:4px;margin-top:3px;font-size:11.5px;font-weight:700;color:var(--text-2)}
+.pcard .cust .ico{width:12px;height:12px;color:var(--brand)}
+.detail-ph .ico{width:56px;height:56px;color:var(--rust);opacity:.5}
+.empty .big .ico{width:34px;height:34px;color:var(--rust)}
+.slide .img .emo-ico{width:72px;height:72px;color:var(--gold);opacity:.8}
+.promo .kick .ico{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+@media (max-width:759px){
+  .grid{grid-template-columns:1fr;gap:12px}
+  .grid .pcard{display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"bd ph";align-items:stretch}
+  .grid .pcard .bd{grid-area:bd;padding:12px 4px 12px 14px}
+  .grid .pcard .ph{grid-area:ph;width:112px;height:112px;aspect-ratio:1;margin:12px 12px 12px 0;border-radius:14px;align-self:start}
+  .grid .pcard .badge{grid-area:ph;position:relative;top:auto;left:auto;align-self:end;justify-self:start;margin:0 0 20px 18px;max-width:88px;z-index:2}
+  .grid .pcard .heart{grid-area:ph;position:relative;top:auto;right:auto;align-self:start;justify-self:end;margin:18px 18px 0 0;z-index:2}
+  .grid .pcard .pf{margin-top:8px}
+}
+
+/* A dish without a photo: no empty picture box on phones — a clean text row with the heart/badge tucked in the corner. */
+@media (max-width:759px){
+  .grid .pcard:not(:has(.ph img)){grid-template-columns:minmax(0,1fr);grid-template-areas:"bd"}
+  .grid .pcard:not(:has(.ph img)) .ph{display:none}
+  .grid .pcard:not(:has(.ph img)) .bd{padding:14px 52px 14px 14px}
+  .grid .pcard:not(:has(.ph img)) .heart{position:absolute;top:10px;right:10px;margin:0;grid-area:auto}
+  .grid .pcard:not(:has(.ph img)) .badge{position:static;grid-area:auto;margin:12px 0 -4px 14px;justify-self:start;max-width:none;order:-1}
+}
+/* Tablet: keep the name on one line — the address/delivery block drops to its own row until there is room for three columns. */
+@media (min-width:760px) and (max-width:979px){
+  .rhero-card{grid-template-columns:auto minmax(0,1fr)}
+  .rhero-side{grid-column:1 / -1;margin-top:6px;grid-template-columns:1fr auto;align-items:stretch}
+}
+.rhero-call{padding:0 18px}

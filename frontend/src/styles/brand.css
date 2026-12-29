@@ -1,0 +1,23 @@
+/* ezRunner brand layer — loaded after the restaurant stylesheet and BEFORE the discovery/restaurant redesign sheets.
+   Existing tokens (--brand, --bg, --surface, --text…) keep their meaning; this adds what the logo introduces:
+   saffron sun-yellow, charcoal ink, rust. */
+:root{
+  --sun:#FFC43D; --sun-600:#E8A60F; --sun-soft:#FFF1CC; --sun-ink:#3A2600;
+  --ink:#201C19; --ink-2:#3B332D; --rust:#C0390B;
+  --wrap:1200px;                       /* discovery content width */
+  --head-h:68px;                       /* discovery header height (desktop) */
+  --r-2xl:28px;
+  --font:"Plus Jakarta Sans","Hind Siliguri","Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari","Mangal",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sh-pop:0 18px 40px -16px rgba(60,28,8,.35);
+}
+html[lang="bn"] body,html[lang="bn"] .ezr,html[lang="bn"] .app{line-height:1.55}
+html[lang="hi"] body,html[lang="hi"] .ezr,html[lang="hi"] .app{line-height:1.5}
+body{font-family:var(--font);background:var(--bg);color:var(--text);margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:where(a,button,input,select,textarea,[role="button"],[tabindex]):focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 65%,transparent);outline-offset:2px;border-radius:10px}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@keyframes ezr-shimmer{0%{background-position:-240px 0}100%{background-position:240px 0}}
+.skel{background:linear-gradient(90deg,var(--bg-2) 0%,color-mix(in srgb,var(--bg-2) 55%,#fff) 50%,var(--bg-2) 100%);background-size:480px 100%;animation:ezr-shimmer 1.3s linear infinite;border-radius:var(--r-md)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Bengali and Devanagari need natural spacing: the tight negative tracking used for Latin headings breaks their conjuncts. */
+html[lang="bn"] *,html[lang="hi"] *{letter-spacing:normal!important}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="hi"] h1,html[lang="hi"] h2{line-height:1.25!important}

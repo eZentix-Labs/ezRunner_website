@@ -5,6 +5,8 @@ import { VegDot, Stars, HeartButton } from "./ItemCard.jsx";
 import QtyStepper from "./ui/QtyStepper.jsx";
 import Button from "./ui/Button.jsx";
 import Sheet from "./ui/Sheet.jsx";
+import Icon from "./ui/Icon.jsx";
+import { useI18n } from "../../i18n/index.jsx";
 import { nameWithSize, itemAddons, isNotSharable, SIGNATURE_LABEL, countAddonIds, stepAddonIds } from "../utils/menuDisplay.js";
 
 /** Item details bottom sheet — pick quantity, the optional add-on and
@@ -12,6 +14,7 @@ import { nameWithSize, itemAddons, isNotSharable, SIGNATURE_LABEL, countAddonIds
  * The price shown is a live preview; the server prices the order. */
 export default function ItemDetailSheet({ item, onClose, onAdd }) {
   const { favorites } = useAppState();
+  const { t } = useI18n();
   const [qty, setQty]     = useState(1);
   const [notes, setNotes] = useState("");
   const [addonIds, setAddonIds] = useState([]);
@@ -32,14 +35,14 @@ export default function ItemDetailSheet({ item, onClose, onAdd }) {
       label={title}
       footer={!unavailable && (
         <Button onClick={() => { onAdd(item, qty, notes.trim(), addonIds); onClose(); }}>
-          Add {qty} to cart · ₹{unit * qty}
+          {t("item.add")} {qty} · ₹{unit * qty}
         </Button>
       )}
     >
       <div className="detail-top">
         {item.image
           ? <img className="detail-img" src={item.image} alt={item.name} />
-          : <div className="detail-ph" aria-hidden="true">🍽️</div>}
+          : <div className="detail-ph" aria-hidden="true"><Icon name="plate" className="ico" /></div>}
         <HeartButton isFav={favorites.isFavorite(item._id)} onClick={() => favorites.toggle(item._id)} />
       </div>
 
@@ -62,7 +65,7 @@ export default function ItemDetailSheet({ item, onClose, onAdd }) {
           ₹{unit}{hasOriginal && !extra && <s>₹{item.originalPrice}</s>}
         </div>
         {unavailable
-          ? <span className="na">Currently unavailable for ordering</span>
+          ? <span className="na">{t("item.unavailable")}</span>
           : <QtyStepper qty={qty} size="lg" onDec={() => setQty((q) => Math.max(1, q - 1))} onInc={() => setQty((q) => q + 1)} />}
       </div>
 

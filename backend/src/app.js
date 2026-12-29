@@ -91,7 +91,7 @@ export function createApp({ env, registry, adapterFactory = createAdapterFor, no
         ...svc, avgDeliveryMinutes: p?.avgDeliveryTime ? Number(p.avgDeliveryTime) : null, minOrderAmount: p ? Number(p.minOrderAmount) || 0 : null,
         paymentMethods: p?.deliveryPayment?.methods || [], deliveryFee: feeOf(r, svc), feePerKm: r.delivery.feePerKm,
       },
-      priceForOne: dg.priceForOne, topCategories: dg.categories.slice(0, 3).map((c) => c.name), dishCount: dg.items.length, rating: null,
+      priceForOne: dg.priceForOne, images: dg.items.filter((i) => i.image).slice(0, 4).map((i) => i.image), topCategories: dg.categories.slice(0, 3).map((c) => c.name), dishCount: dg.items.length, rating: null,
     };
   };
 
@@ -134,7 +134,7 @@ export function createApp({ env, registry, adapterFactory = createAdapterFor, no
     for (const r of registry.all()) {
       if (!ok.has(r.slug)) continue;
       const d = await digestOf(r), c = list.find((x) => x.slug === r.slug);
-      for (const k of d.categories) { const e = catMap.get(k.name.toLowerCase()) || { name: k.name, restaurants: 0, dishes: 0 }; e.restaurants += 1; e.dishes += k.count; catMap.set(k.name.toLowerCase(), e); }
+      for (const k of d.categories) { const e = catMap.get(k.name.toLowerCase()) || { name: k.name, restaurants: 0, dishes: 0, image: null }; e.restaurants += 1; e.dishes += k.count; if (!e.image) e.image = d.items.find((i) => i.category === k.name && i.image)?.image || null; catMap.set(k.name.toLowerCase(), e); }
       for (const i of d.items) dishes.push({ ...i, restaurant: { slug: r.slug, name: c.name, logo: c.logo } });
     }
     const disc = (i) => (i.originalPrice && i.originalPrice > i.price ? Math.round((1 - i.price / i.originalPrice) * 100) : 0);

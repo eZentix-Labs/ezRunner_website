@@ -2,12 +2,14 @@ import { useAppState } from "../context/AppState.jsx";
 import { isOutOfStock, discountPct } from "../hooks/useMenu.js";
 import QtyStepper, { AddButton } from "./ui/QtyStepper.jsx";
 import Icon from "./ui/Icon.jsx";
+import { useI18n } from "../../i18n/index.jsx";
 import { nameWithSize, itemAddons, isNotSharable, SIGNATURE_LABEL } from "../utils/menuDisplay.js";
 
 /** Menu product card (reference ".pcard") — photo, favourite heart, veg
  * mark, rating, price (+ struck original price) and the +/stepper control. */
 export default function ItemCard({ item, qty, onOpen, onAdd, onInc, onDec, context }) {
   const { favorites } = useAppState();
+  const { t } = useI18n();
   const outOfStock = isOutOfStock(item);
   const isFav = favorites.isFavorite(item._id);
   const off = discountPct(item);
@@ -17,11 +19,11 @@ export default function ItemCard({ item, qty, onOpen, onAdd, onInc, onDec, conte
 
   return (
     <article className={`pcard${unavailable ? " off" : ""}`}>
-      <ItemBadge item={item} off={off} context={context} />
+      <ItemBadge item={item} off={off} context={context} t={t} />
       <HeartButton isFav={isFav} onClick={() => favorites.toggle(item._id)} />
 
       <button type="button" className="ph" onClick={() => onOpen(item)} aria-label={`View ${item.name}`}>
-        {item.image ? <img src={item.image} alt="" loading="lazy" decoding="async" /> : <span aria-hidden="true">🍽️</span>}
+        {item.image ? <img src={item.image} alt="" loading="lazy" decoding="async" /> : <Icon name="plate" className="ico ph-ico" />}
       </button>
 
       <div className="bd">
@@ -32,17 +34,18 @@ export default function ItemCard({ item, qty, onOpen, onAdd, onInc, onDec, conte
         {itemAddons(item).slice(0, 1).map((a) => (
           <div key={a._id} className="addon">+ {a.name} ₹{a.price}</div>
         ))}
+        {hasAddons && <div className="cust"><Icon name="sparkle" className="ico" />{t("item.customisable")}</div>}
         {item.notShareableCategory && (
           <div className="danger" style={{ fontSize: 11.5, fontWeight: 800 }}>{item.notShareableCategory} not shareable</div>
         )}
         {!item.notShareableCategory && isNotSharable(item) && (
-          <div className="danger" style={{ fontSize: 11.5, fontWeight: 800 }}>Not sharable</div>
+          <div className="danger" style={{ fontSize: 11.5, fontWeight: 800 }}>{t("item.notShareable")}</div>
         )}
         <Stars rating={item.rating} />
         <div className="pf">
           <div className="price">₹{item.price}{hasOriginal && <s>₹{item.originalPrice}</s>}</div>
           {unavailable
-            ? <span className="na">Currently unavailable for ordering</span>
+            ? <span className="na">{t("item.unavailable")}</span>
             : qty > 0
               ? <QtyStepper qty={qty} onInc={() => hasAddons ? onOpen(item) : onInc(item)} onDec={() => onDec(item)} label={`${item.name} quantity`} />
               : <AddButton onClick={() => hasAddons ? onOpen(item) : onAdd(item)} label={`Add ${item.name}`} />}
@@ -52,13 +55,13 @@ export default function ItemCard({ item, qty, onOpen, onAdd, onInc, onDec, conte
   );
 }
 
-function ItemBadge({ item, off, context }) {
+function ItemBadge({ item, off, context, t }) {
   if (item.isChefsPick) return <span className="badge amber">{SIGNATURE_LABEL}</span>;
-  if (item.isTodaysSpecial) return <span className="badge save">Today's Special</span>;
-  if (item.isMostPopular) return <span className="badge">Most Popular</span>;
-  if (off >= 10) return <span className="badge save">Save {off}%</span>;
-  if (Number(item.rating) >= 4.5) return <span className="badge">Bestseller</span>;
-  if (context === "popular" && Number(item.rating) >= 4) return <span className="badge amber">Popular</span>;
+  if (item.isTodaysSpecial) return <span className="badge save">{t("item.special")}</span>;
+  if (item.isMostPopular) return <span className="badge">{t("item.mostPopular")}</span>;
+  if (off >= 10) return <span className="badge save">{t("item.save", { n: off })}</span>;
+  if (Number(item.rating) >= 4.5) return <span className="badge">{t("item.bestseller")}</span>;
+  if (context === "popular" && Number(item.rating) >= 4) return <span className="badge amber">{t("item.popular")}</span>;
   return null;
 }
 

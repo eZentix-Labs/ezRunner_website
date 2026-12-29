@@ -9,6 +9,7 @@ import SearchPage from "./discovery/SearchPage.jsx";
 import OrdersPage from "./discovery/OrdersPage.jsx";
 import AccountPage from "./discovery/AccountPage.jsx";
 import LocationPicker from "./discovery/LocationPicker.jsx";
+import { I18nProvider, useI18n } from "./i18n/index.jsx";
 
 // The restaurant ordering experience loads on demand.
 const OrderingApp = lazy(() => import("./ordering/OrderingApp.jsx"));
@@ -17,9 +18,10 @@ const OrderingApp = lazy(() => import("./ordering/OrderingApp.jsx"));
 function RestaurantRoute() {
   const { slug } = useParams();
   const p = usePlatform();
+  const { t } = useI18n();
   return (
     <>
-      <Suspense fallback={<div className="ezr-boot" role="status">Loading restaurant…</div>}><OrderingApp key={slug} slug={slug} /></Suspense>
+      <Suspense fallback={<div className="ezr-boot" role="status">{t("state.openRest")}</div>}><OrderingApp key={slug} slug={slug} /></Suspense>
       {p.picker && <LocationPicker />}
     </>
   );
@@ -37,7 +39,7 @@ function PaymentReturn() {
 
 export default function App() {
   return (
-    <PlatformProvider>
+    <I18nProvider><PlatformProvider>
       <BrowserRouter>
         <Toaster position="top-center" toastOptions={{ duration: 2500 }} />
         <Routes>
@@ -53,6 +55,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
-    </PlatformProvider>
+    </PlatformProvider></I18nProvider>
   );
 }

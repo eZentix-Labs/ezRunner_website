@@ -2,7 +2,8 @@ import { useState, useMemo, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAppState } from "../context/AppState.jsx";
 import { useMenu, isOutOfStock, discountPct, rankItems, isSpecialTab } from "../hooks/useMenu.js";
-import RestaurantInfo from "../components/RestaurantInfo.jsx";
+import RestaurantHero from "../components/RestaurantHero.jsx";
+import { useI18n } from "../../i18n/index.jsx";
 import SearchRow from "../components/SearchRow.jsx";
 import BannerCarousel from "../components/BannerCarousel.jsx";
 import CategoryTiles from "../components/CategoryTiles.jsx";
@@ -15,6 +16,7 @@ import { itemAddons } from "../utils/menuDisplay.js";
 
 export default function HomePage() {
   const nav = useNavigate();
+  const { t } = useI18n();
   const { api, base, cart, addToCart, filters } = useAppState();
   const { items, grouped, loading, error, reload, categoryImage, categoryIcon } = useMenu(api, { diet: filters.diet });
   const [openItem, setOpenItem] = useState(null);
@@ -39,7 +41,7 @@ export default function HomePage() {
 
   return (
     <>
-      <RestaurantInfo />
+      <RestaurantHero />
       <SearchRow search={filters.search} onSearch={onSearch} diet={filters.diet} onDiet={filters.setDiet} />
       {loading && !items && <MenuSkeleton withHero />}
       {!loading && error && !items && <ErrorState message={error} onRetry={reload} />}
@@ -49,15 +51,15 @@ export default function HomePage() {
             fastItems={orderable.filter((i) => i.isFastAvailable)} bestSellers={bestSellers}
             onBrowse={() => nav(`${base}/menu`)} onAdd={(it) => (itemAddons(it).length ? setOpenItem(it) : handleAdd(it, 1))} />
           {grouped.length > 0 && <CategoryTiles names={grouped.map(([c]) => c)} active="All" onPick={pickCategory} imageFor={categoryImage} iconFor={categoryIcon} isSpecial={isSpecialTab} />}
-          {items.length === 0 ? <EmptyState icon="🔍" title="No dishes match this filter" sub="Try switching the veg / non-veg filter off." /> : (
+          {items.length === 0 ? <EmptyState icon="search" title={t("menu.noItems")} sub={t("menu.tryDifferent")} /> : (
             <>
-              <div className="sec-h"><h3>Popular Picks</h3><Link to={`${base}/menu`} className="link">View All <Icon name="arrow" /></Link></div>
+              <div className="sec-h"><h3>{t("menu.popular")}</h3><Link to={`${base}/menu`} className="link">{t("menu.viewAll")} <Icon name="arrow" /></Link></div>
               <div className="rail">{popular.map((it) => <ItemCard key={it._id} {...cardProps(it)} context="popular" />)}</div>
               {deals.length > 0 && (
-                <section className="promo"><div className="tx"><div className="kick">Today's Deals 🔥</div><h4>Up to {discountPct(deals[0])}% OFF</h4><p>On {deals.length} selected item{deals.length > 1 ? "s" : ""}</p>
-                  <Link to={`${base}/menu`} className="btn-cta">Order Now<i><Icon name="arrow" /></i></Link></div></section>
+                <section className="promo"><div className="tx"><div className="kick"><Icon name="flame" className="ico" />{t("menu.deals")}</div><h4>{t("menu.upTo", { n: discountPct(deals[0]) })}</h4><p>{t("menu.onItems", { n: deals.length })}</p>
+                  <Link to={`${base}/menu`} className="btn-cta">{t("menu.orderNow")}<i><Icon name="arrow" /></i></Link></div></section>
               )}
-              {more.length > 0 && (<><div className="sec-h"><h3>More to try</h3><Link to={`${base}/menu`} className="link">Full menu <Icon name="arrow" /></Link></div>
+              {more.length > 0 && (<><div className="sec-h"><h3>{t("menu.more")}</h3><Link to={`${base}/menu`} className="link">{t("menu.fullMenu")} <Icon name="arrow" /></Link></div>
                 <div className="grid">{more.map((it) => <ItemCard key={it._id} {...cardProps(it)} />)}</div></>)}
             </>
           )}

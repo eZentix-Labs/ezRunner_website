@@ -1,12 +1,14 @@
 import { isImageUrl } from "../hooks/useMenu.js";
 import CategoryIcon from "./CategoryIcon.jsx";
 import { useCenterActive } from "../hooks/useCenterActive.js";
+import { useI18n } from "../../i18n/index.jsx";
 
 /** Horizontally scrolling round category discs ("All Items" first).
  * Order = the admin's saved category order (MNU-02). A disc shows the
  * category's photo, else a dish photo from it, else its icon (MNU-06) —
  * never a blank disc or an emoji. */
 export default function CategoryTiles({ names, active, onPick, imageFor, iconFor, sticky, isSpecial = () => false }) {
+  const { t } = useI18n();
   // Tapping a tile glides it to the middle, so the next categories show.
   const rowRef = useCenterActive(active);
   const tile = (name, label, img, icon) => (
@@ -21,7 +23,7 @@ export default function CategoryTiles({ names, active, onPick, imageFor, iconFor
 
   return (
     <div ref={rowRef} className={`cats${sticky ? " sticky" : ""}`} role="toolbar" aria-label="Categories">
-      {tile("All", "All Items", null, "thali")}
+      {tile("All", t("menu.allItems"), null, "thali")}
       {names.map((n) => tile(n, n, imageFor(n), iconFor ? iconFor(n) : "plate"))}
     </div>
   );
