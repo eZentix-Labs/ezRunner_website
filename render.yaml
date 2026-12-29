@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ezrunner-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGINS
+        sync: false   # your Vercel URL, e.g. https://ezrunner.vercel.app
+      - key: RESTAURANT_HOTEL_KHOAI_API_URL
+        value: https://zen-os-backend.onrender.com/api
+      - key: RESTAURANT_HOTEL_KHOAI_FIREBASE_WEB_CONFIG
+        sync: false
+      - key: GOOGLE_MAPS_SERVER_API_KEY
+        sync: false
